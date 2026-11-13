@@ -4,49 +4,56 @@ import Card from './ui/Card';
 
 const foundations = [
   {
-    category: "PYTHON & DATA ENGINEERING",
+    num: "01",
+    category: "Core Languages",
     icon: FiCode,
-    span: "md:col-span-2 lg:col-span-2",
+    description: "Algorithmic computation, object-oriented design, and foundational scripting.",
     skills: [
-      "Python",
+      "Python 3.x",
+      "Object-Oriented Programming (OOP)",
+      "Data Structures & Algorithms",
+      "Scripting & Automation"
+    ]
+  },
+  {
+    num: "02",
+    category: "Data Science & Analytics",
+    icon: FiDatabase,
+    description: "Statistical distributions, numerical matrices, and exploratory pipelines.",
+    skills: [
       "Pandas",
       "NumPy",
       "Matplotlib",
-      "ETL & IQR Scrubbing"
+      "SQL (PostgreSQL / Relational)",
+      "EDA & IQR Scrubbing",
+      "Statistical Hygiene"
     ]
   },
   {
-    category: "DATABASES & ANALYTICS",
-    icon: FiDatabase,
-    span: "md:col-span-1 lg:col-span-2",
-    skills: [
-      "SQL (Relational Queries)",
-      "Exploratory Data Analysis",
-      "Data Hygiene & Validation",
-      "Statistical Distributions"
-    ]
-  },
-  {
-    category: "WEB FUNDAMENTALS",
+    num: "03",
+    category: "Web Fundamentals",
     icon: FiLayout,
-    span: "md:col-span-1 lg:col-span-2",
+    description: "Accessible semantic structure, responsive luxury styling, and reactive state.",
     skills: [
       "HTML5",
       "CSS3",
       "Tailwind CSS",
       "JavaScript (ES6+)",
-      "React.js"
+      "React.js",
+      "Responsive Layouts"
     ]
   },
   {
-    category: "DEVELOPER TOOLS & INFRASTRUCTURE",
+    num: "04",
+    category: "Developer Tools & Infrastructure",
     icon: FiCpu,
-    span: "md:col-span-2 lg:col-span-2",
+    description: "Version-controlled development, command-line tooling, and modern bundling.",
     skills: [
       "Git & GitHub",
       "VS Code",
       "Linux CLI",
-      "Vite"
+      "Vite",
+      "RESTful API Integration"
     ]
   }
 ];
@@ -55,28 +62,42 @@ export default function TechFoundations() {
   return (
     <Section 
       id="skills" 
-      title="Tech Foundations" 
+      title="Technical Foundations" 
+      index="03"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 font-mono">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {foundations.map((item) => {
           const Icon = item.icon;
           return (
             <Card 
               key={item.category} 
-              className={`${item.span} p-6 space-y-4 rounded-2xl glass-card border-[var(--border-card)] shadow-xs flex flex-col justify-start`}
+              className="p-6 sm:p-7 space-y-5 rounded-2xl flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between border-b border-[var(--border-card)] pb-3">
-                <h3 className="font-mono text-xs theme-accent font-bold uppercase tracking-wider">
-                  {item.category}
-                </h3>
-                <Icon className="w-4 h-4 text-[var(--accent)] shrink-0" />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-mono tracking-widest text-[var(--accent-primary)] font-bold">
+                      {item.num} //
+                    </span>
+                    <h3 className="font-heading text-lg font-bold text-[var(--text-primary)] tracking-tight">
+                      {item.category}
+                    </h3>
+                  </div>
+                  <div className="w-8 h-8 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-primary)]">
+                    <Icon className="w-4 h-4 shrink-0" />
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
+                  {item.description}
+                </p>
               </div>
 
-              <div className="flex flex-wrap gap-2 w-full pt-1">
+              <div className="flex flex-wrap gap-2 w-full pt-2">
                 {item.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-card)] hover:border-[var(--accent-secondary)] text-[var(--text-primary)] text-xs font-medium tracking-wide hover:shadow-[0_0_12px_var(--accent-secondary-muted)] hover:bg-[var(--accent-muted)] transition-all duration-200 cursor-default"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] text-xs font-medium tracking-wide transition-all duration-200 cursor-default"
                   >
                     {skill}
                   </span>

@@ -1,90 +1,102 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @layer base {
   :root,
   [data-mode="dark"],
   html.dark {
-    /* Dev-Tool Startup Flagship Palette (Dark Mode Default) */
-    --bg-canvas: #030407;
-    --bg-card: rgba(255, 255, 255, 0.03);
-    --border-card: rgba(255, 255, 255, 0.10);
-    --accent: #BAFF29;
-    --accent-muted: rgba(186, 255, 41, 0.12);
-    --accent-border: rgba(186, 255, 41, 0.35);
-    --accent-secondary: #8B5CF6;
-    --accent-secondary-muted: rgba(139, 92, 246, 0.15);
-    --accent-secondary-border: rgba(139, 92, 246, 0.35);
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
+    /* Direction 5: The Warm & Elevated Leader (Dark Mode: Warm Mocha Editorial) */
+    --bg-canvas: #140E0C;                 /* 60% Deep Espresso Mocha */
+    --bg-surface: rgba(46, 31, 27, 0.65); /* 30% Warm Espresso Glass with blur */
+    --bg-elevated: rgba(68, 46, 40, 0.75);
+    --border-subtle: rgba(246, 213, 160, 0.14);
+    --border-strong: rgba(203, 121, 44, 0.45);
+    --text-primary: #FAF3E8;              /* Champagne Ivory */
+    --text-secondary: #C8B6A6;            /* Warm Sand */
+    --accent-primary: #CB792C;            /* 10% Burnt Amber */
+    --accent-primary-hover: #e08b3a;
+    --accent-secondary: #9CAF88;          /* 3rd Element: Sage Green */
+    --accent-secondary-muted: rgba(156, 175, 136, 0.15);
+    --accent-secondary-border: rgba(156, 175, 136, 0.35);
+    --accent-highlight: #F6D5A0;          /* Champagne Gold */
 
-    /* Legacy compatibility mappings */
-    --bg-base: var(--bg-canvas);
-    --bg-surface: var(--bg-card);
-    --border-subtle: var(--border-card);
-    --accent-primary: var(--accent);
-    --accent-primary-hover: #a8f01b;
+    /* Legacy and utility compatibility */
+    --bg-card: var(--bg-surface);
+    --border-card: var(--border-subtle);
+    --accent: var(--accent-primary);
+    --accent-muted: rgba(203, 121, 44, 0.14);
+    --accent-border: var(--border-strong);
     color-scheme: dark;
   }
 
-  /* Light Mode Overrides */
+  /* Direction 5: Light Mode (Warm Editorial Cream, Deep Teal & Coral) */
   [data-mode="light"],
   html.light {
-    --bg-canvas: #F1F5F9;
-    --bg-card: #FFFFFF;
-    --border-card: #CBD5E1;
-    --accent: #65A30D;
-    --accent-muted: rgba(101, 163, 13, 0.12);
-    --accent-border: rgba(101, 163, 13, 0.35);
-    --accent-secondary: #7C3AED;
-    --accent-secondary-muted: rgba(124, 58, 237, 0.12);
-    --accent-secondary-border: rgba(124, 58, 237, 0.35);
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
+    --bg-canvas: #F1EEE8;                 /* 60% Warm Editorial Cream */
+    --bg-surface: #FAF8F5;                /* 30% Crisp Alabaster Paper */
+    --bg-elevated: #EFECE6;
+    --border-subtle: rgba(14, 79, 74, 0.14);
+    --border-strong: rgba(204, 85, 0, 0.40);
+    --text-primary: #18181B;              /* Deep Charcoal Espresso */
+    --text-secondary: #57534E;            /* Warm Editorial Slate */
+    --accent-primary: #CC5500;            /* 10% Burnt Coral / Amber */
+    --accent-primary-hover: #b34a00;
+    --accent-secondary: #0E4F4A;          /* 3rd Element: Deep Editorial Teal */
+    --accent-secondary-muted: rgba(14, 79, 74, 0.12);
+    --accent-secondary-border: rgba(14, 79, 74, 0.35);
+    --accent-highlight: #FF6F5E;          /* Warm Coral */
 
-    --bg-base: #F1F5F9;
-    --bg-surface: #FFFFFF;
-    --border-subtle: #CBD5E1;
-    --accent-primary: #65A30D;
-    --accent-primary-hover: #4d7c0f;
+    /* Legacy and utility compatibility */
+    --bg-card: var(--bg-surface);
+    --border-card: var(--border-subtle);
+    --accent: var(--accent-primary);
+    --accent-muted: rgba(204, 85, 0, 0.12);
+    --accent-border: var(--border-strong);
     color-scheme: light;
   }
 
   html, body {
     scroll-behavior: smooth;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    line-height: 1.6;
   }
 
-  /* Space Grotesk applied to all headings with tracking-tight */
-  h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.025em;
+  /* Bricolage Grotesque display headings */
+  h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
 
   code, kbd, samp, pre, .font-mono {
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 }
 
-/* Glassmorphic Silver Glass Utilities */
+/* Editorial Glass Card */
 .glass-card {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border-card) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
   transition: all 0.25s ease;
 }
 
 [data-mode="light"] .glass-card,
 html.light .glass-card {
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 8px 30px -4px rgba(24, 24, 27, 0.06), 0 2px 8px -2px rgba(24, 24, 27, 0.04);
+}
+
+[data-mode="dark"] .glass-card,
+html.dark .glass-card {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
 }
 
 .glass-card:hover {
-  box-shadow: 0 10px 25px -5px var(--accent-secondary-muted), 0 0 15px -2px var(--accent-secondary-border);
+  border-color: var(--border-strong) !important;
 }
 
 /* Dynamic theme helper classes */
@@ -93,23 +105,23 @@ html.light .glass-card {
 }
 
 .theme-bg-card {
-  background-color: var(--bg-card) !important;
+  background-color: var(--bg-surface) !important;
 }
 
 .theme-border-card {
-  border-color: var(--border-card) !important;
+  border-color: var(--border-subtle) !important;
 }
 
 .theme-accent {
-  color: var(--accent) !important;
+  color: var(--accent-primary) !important;
 }
 
 .theme-accent-bg {
-  background-color: var(--accent) !important;
+  background-color: var(--accent-primary) !important;
 }
 
 .theme-accent-border {
-  border-color: var(--accent) !important;
+  border-color: var(--accent-primary) !important;
 }
 
 .theme-accent-secondary {
@@ -121,14 +133,14 @@ html.light .glass-card {
 }
 
 .theme-accent-hover:hover {
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
 }
 
 @keyframes portfolioFloatIn {
   0% {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
   }
   100% {
     opacity: 1;
