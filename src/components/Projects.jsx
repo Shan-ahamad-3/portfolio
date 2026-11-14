@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { FiExternalLink, FiGithub, FiTerminal, FiLayers, FiTrendingUp } from 'react-icons/fi';
+import { FiExternalLink, FiGithub, FiTerminal, FiLayers, FiDatabase } from 'react-icons/fi';
 import Section from './ui/Section';
-import Card from './ui/Card';
 import Chip from './ui/Chip';
 import { experience, webProject } from '../data/resume';
 
@@ -12,177 +11,206 @@ export default function Projects() {
   return (
     <Section 
       id="projects" 
-      title="Internships & Projects" 
+      title="Internships & Deliverables" 
+      tag="[ 02 // DELIVERABLES ]"
     >
-      {/* 12-Column Asymmetrical Bento Grid: 7 cols left, 5 cols right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start font-mono">
+      <div className="font-mono">
         
-        {/* Left Column (lg:col-span-7): Flagship Internship & Schema/Code Inspection Deck */}
-        <Card className="lg:col-span-7 p-6 sm:p-8 space-y-6 flex flex-col justify-between border-[var(--border-card)]">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-card)] pb-4">
-              <div>
-                <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-                  Internship Experience
+        {/* Top Featured Case Study: Unified Swiss Glass Container */}
+        <div className="swiss-glass rounded-2xl overflow-hidden">
+          
+          {/* Header Strip with Segmented Control Switcher */}
+          <div className="px-6 py-4 border-b border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">
+                  DATA ANALYTICS INTERNSHIP
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)] leading-tight mt-1">
-                  {internship.org}
-                </h3>
+                <span className="text-xs text-[var(--text-secondary)]">•</span>
+                <span className="text-xs text-[var(--text-secondary)]">{internship.period}</span>
               </div>
-              <span className="px-3 py-1 rounded-md bg-[var(--bg-canvas)] border border-[var(--border-card)] text-xs text-[var(--text-secondary)]">
-                {internship.period}
-              </span>
+              <h3 className="text-xl sm:text-2xl font-bold font-heading text-[var(--text-primary)] leading-tight mt-0.5">
+                {internship.org}
+              </h3>
             </div>
 
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
-              {internship.summary}
-            </p>
-          </div>
-
-          {/* Interactive Inspection Deck */}
-          <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 border-b border-[var(--border-card)] pb-2 text-xs">
+            {/* Apple/Swiss Segmented Control Switcher */}
+            <div className="p-1 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab('schema')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                   activeTab === 'schema'
-                    ? 'bg-[var(--accent)] text-[#030407]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card)]'
+                    ? 'bg-[var(--bg-surface)] text-[var(--accent-primary)] font-bold shadow-xs border border-[var(--border-subtle)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <FiLayers className="w-3.5 h-3.5" />
-                <span>Tabular Schema</span>
+                <span>TABULAR SCHEMA</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('code')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                   activeTab === 'code'
-                    ? 'bg-[var(--accent)] text-[#030407]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card)]'
+                    ? 'bg-[var(--bg-surface)] text-[var(--accent-primary)] font-bold shadow-xs border border-[var(--border-subtle)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <FiTerminal className="w-3.5 h-3.5" />
-                <span>Python / Pandas Routine</span>
+                <span>PYTHON ROUTINE</span>
               </button>
             </div>
-
-            {activeTab === 'schema' ? (
-              <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-card)] overflow-x-auto text-xs">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-card)]">
-                  <span className="font-bold text-[var(--accent)]">{internship.blocks.rawData.title}</span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    {internship.blocks.rawData.records}
-                  </span>
-                </div>
-                <table className="w-full text-left text-xs min-w-[460px]">
-                  <thead>
-                    <tr className="text-[var(--text-secondary)] border-b border-[var(--border-card)]">
-                      <th className="pb-2">Field</th>
-                      <th className="pb-2">Type</th>
-                      <th className="pb-2">Hygiene Note</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border-card)]">
-                    {internship.blocks.rawData.schema.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-white/[0.02]">
-                        <td className="py-2 font-bold text-[var(--text-primary)]">{row.field}</td>
-                        <td className="py-2 text-[var(--accent)]">{row.type}</td>
-                        <td className="py-2 text-[var(--text-secondary)]">{row.note}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-card)] overflow-x-auto text-xs font-mono">
-                <pre className="text-emerald-500 dark:text-emerald-400 leading-relaxed">
-                  {internship.blocks.stack}
-                </pre>
-              </div>
-            )}
           </div>
-        </Card>
 
-        {/* Right Column (lg:col-span-5): Stack Outcomes + Restaurant Website tightly */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
-          
-          {/* Card 1: Outcomes */}
-          <Card className="p-6 space-y-4 border-[var(--border-card)]">
-            <div className="flex items-center justify-between border-b border-[var(--border-card)] pb-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-                <FiTrendingUp className="w-4 h-4" />
-                <span>Outcomes</span>
-              </div>
-              <span className="text-[10px] text-[var(--text-secondary)] uppercase">Quantitative Impact</span>
-            </div>
+          {/* Body Split: Left 8 cols (Schema/Code), Right 4 cols (3 Stacked KPI Cells) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
+            
+            {/* Left 8 columns: Narrative & Interactive Table / Code */}
+            <div className="lg:col-span-8 p-6 space-y-5">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
+                {internship.summary}
+              </p>
 
-            <h4 className="text-base font-bold font-heading text-[var(--text-primary)]">
-              {internship.blocks.results.headline}
-            </h4>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {internship.blocks.results.metrics.map((m, idx) => (
-                <div key={idx} className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-card)]">
-                  <div className="text-[10px] text-[var(--text-secondary)] uppercase">{m.label}</div>
-                  <div className="text-base font-bold text-[var(--text-primary)] mt-0.5">{m.value}</div>
+              {activeTab === 'schema' ? (
+                <div className="p-4 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-x-auto text-xs">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-subtle)]">
+                    <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                      <FiDatabase className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                      <span>{internship.blocks.rawData.title}</span>
+                    </span>
+                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[var(--accent-muted)] text-[var(--accent-primary)] border border-[var(--accent-border)] tabular-nums">
+                      {internship.blocks.rawData.records}
+                    </span>
+                  </div>
+                  <table className="w-full text-left text-xs min-w-[460px]">
+                    <thead>
+                      <tr className="text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
+                        <th className="pb-2">Field</th>
+                        <th className="pb-2">Type</th>
+                        <th className="pb-2">Hygiene Note</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {internship.blocks.rawData.schema.map((row, idx) => (
+                        <tr key={idx} className="hover:bg-white/[0.02]">
+                          <td className="py-2 font-bold text-[var(--text-primary)]">{row.field}</td>
+                          <td className="py-2 text-[var(--accent-primary)]">{row.type}</td>
+                          <td className="py-2 text-[var(--text-secondary)] font-sans">{row.note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              ))}
+              ) : (
+                <div className="p-4 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-x-auto text-xs font-mono">
+                  <pre className="text-[var(--accent-primary)] leading-relaxed">
+                    {internship.blocks.stack}
+                  </pre>
+                </div>
+              )}
             </div>
 
-            <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed pt-1">
-              {internship.blocks.results.takeaway}
-            </p>
-          </Card>
+            {/* Right 4 columns: 3 Stacked Tabular KPI Cells + Correlation Note */}
+            <div className="lg:col-span-4 divide-y divide-[var(--border-subtle)] flex flex-col justify-between">
+              
+              {/* Cell 1: Dataset Scale */}
+              <div className="p-5 flex-1 flex flex-col justify-center">
+                <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                  DATASET SCALE
+                </span>
+                <div className="text-3xl sm:text-4xl font-bold font-mono text-[var(--accent-primary)] tabular-nums mt-1">
+                  100k+
+                </div>
+                <span className="text-xs text-[var(--text-secondary)] font-sans mt-0.5">
+                  Hospital appointment records ingested
+                </span>
+              </div>
 
-          {/* Card 2: Restaurant Website */}
-          <Card className="p-6 space-y-4 border-[var(--border-card)] hover:border-[var(--accent)]/60 transition-colors">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-card)] pb-3">
-              <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-                Hackathon Sprint
+              {/* Cell 2: Outlier Scrubbing */}
+              <div className="p-5 flex-1 flex flex-col justify-center">
+                <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                  OUTLIER SCRUBBING
+                </span>
+                <div className="text-3xl sm:text-4xl font-bold font-mono text-[var(--accent-primary)] tabular-nums mt-1">
+                  4.8%
+                </div>
+                <span className="text-xs text-[var(--text-secondary)] font-sans mt-0.5">
+                  Filtered via automated IQR validation
+                </span>
+              </div>
+
+              {/* Cell 3: Execution Latency */}
+              <div className="p-5 flex-1 flex flex-col justify-center">
+                <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                  EXECUTION LATENCY
+                </span>
+                <div className="text-3xl sm:text-4xl font-bold font-mono text-[var(--accent-primary)] tabular-nums mt-1">
+                  &lt; 1.4s
+                </div>
+                <span className="text-xs text-[var(--text-secondary)] font-sans mt-0.5">
+                  Vectorized Pandas pipeline execution
+                </span>
+              </div>
+
+              {/* Correlation Insight Note */}
+              <div className="p-5 bg-[var(--bg-canvas)]/40 text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
+                <span className="font-bold text-[var(--text-primary)] font-mono block mb-1">
+                  STATISTICAL FINDING
+                </span>
+                Uncovered 28% no-show correlation linked to SMS notification latency exceeding 48 hours.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Bottom Compact Deliverable Bar: Zeeshan Restaurant Website */}
+        <div className="mt-6 swiss-glass rounded-2xl px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">
+                HACKATHON SPRINT
               </span>
+              <span className="text-xs text-[var(--text-secondary)]">•</span>
               <span className="text-xs text-[var(--text-secondary)]">{webProject.context}</span>
             </div>
-
-            <div className="space-y-1.5">
-              <h3 className="text-xl font-bold font-heading text-[var(--text-primary)]">
-                {webProject.title}
-              </h3>
-              <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-                {webProject.description}
-              </p>
-            </div>
-
+            <h3 className="text-xl sm:text-2xl font-bold font-heading text-[var(--text-primary)]">
+              {webProject.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
+              {webProject.description}
+            </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {webProject.tech.map((t) => (
                 <Chip key={t} label={t} variant="default" />
               ))}
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border-card)]">
-              <a
-                href={webProject.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-xl theme-accent-bg text-[#090a0f] font-bold text-xs transition-all shadow-sm hover:opacity-90"
-              >
-                <FiExternalLink className="w-3.5 h-3.5" />
-                <span>Live Demo</span>
-              </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={webProject.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent-primary)] text-[#050707] font-mono font-bold text-xs transition-all shadow-sm hover:opacity-90"
+            >
+              <FiExternalLink className="w-3.5 h-3.5" />
+              <span>LIVE DEMO</span>
+            </a>
 
-              <a
-                href={webProject.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-card)] hover:border-[var(--accent)] font-semibold text-xs transition-colors shadow-xs"
-              >
-                <FiGithub className="w-3.5 h-3.5" />
-                <span>Repository</span>
-              </a>
-            </div>
-          </Card>
-
+            <a
+              href={webProject.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] font-mono font-semibold text-xs transition-colors shadow-xs"
+            >
+              <FiGithub className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+              <span>REPOSITORY</span>
+            </a>
+          </div>
         </div>
 
       </div>

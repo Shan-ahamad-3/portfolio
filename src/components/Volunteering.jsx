@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiUsers, FiCalendar, FiActivity } from 'react-icons/fi';
 import Section from './ui/Section';
-import Card from './ui/Card';
 import { volunteering } from '../data/resume';
 
 const volunteerPhotos = [
@@ -29,29 +28,30 @@ export default function Volunteering() {
     <Section 
       id="volunteering" 
       title="Volunteering Leadership" 
+      tag="[ 05 // LEADERSHIP ]"
     >
-      {/* 2-Column Bento Architecture: 7 cols left, 5 cols right */}
+      {/* Split Operational Dossier: 7 cols Left, 5 cols Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-mono">
         
-        {/* Left Column (lg:col-span-7): Role narrative + compact 3-column metrics */}
-        <Card className="lg:col-span-7 p-6 sm:p-8 space-y-6 flex flex-col justify-between border-[var(--border-card)]">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-card)] pb-4">
+        {/* Left Column (lg:col-span-7): Operational Dossier with internal 3-cell metric bar */}
+        <div className="lg:col-span-7 swiss-glass rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div className="p-6 md:p-8 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
               <div>
-                <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-                  Community Impact & Coordination
+                <span className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">
+                  COMMUNITY LOGISTICS & EVENT OPERATIONS
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)] leading-tight mt-1">
                   {volunteering.org}
                 </h3>
               </div>
-              <span className="px-3 py-1 rounded-md bg-[var(--bg-canvas)] border border-[var(--border-card)] text-xs text-[var(--text-secondary)]">
+              <span className="px-3 py-1 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
                 {volunteering.period}
               </span>
             </div>
 
             <div className="space-y-2">
-              <div className="text-sm font-semibold theme-accent">
+              <div className="text-sm font-semibold text-[var(--accent-ice)]">
                 {volunteering.role}
               </div>
               <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
@@ -60,76 +60,79 @@ export default function Volunteering() {
             </div>
           </div>
 
-          {/* Compact 3-Column Metrics Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[var(--border-card)]">
-            <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-card)] space-y-1">
+          {/* Bottom 3-Cell Tabular Metric Bar with internal 1px hair dividers */}
+          <div className="border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] bg-[var(--bg-canvas)]/30">
+            <div className="p-4 sm:p-5 space-y-1">
               <div className="text-[10px] text-[var(--text-secondary)] uppercase flex items-center gap-1.5">
-                <FiUsers className="w-3 h-3 text-[var(--accent)]" />
-                <span>Volunteers</span>
+                <FiUsers className="w-3 h-3 text-[var(--accent-primary)]" />
+                <span>TEAM SIZE</span>
               </div>
-              <div className="text-2xl font-bold font-mono text-[var(--text-primary)]">
+              <div className="text-2xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
                 20+
               </div>
+              <div className="text-[11px] text-[var(--text-secondary)] font-sans">
+                Volunteers Led
+              </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-card)] space-y-1">
+            <div className="p-4 sm:p-5 space-y-1">
               <div className="text-[10px] text-[var(--text-secondary)] uppercase flex items-center gap-1.5">
-                <FiActivity className="w-3 h-3 text-[var(--accent)]" />
-                <span>Attendees</span>
+                <FiActivity className="w-3 h-3 text-[var(--accent-primary)]" />
+                <span>SCALE</span>
               </div>
-              <div className="text-2xl font-bold font-mono text-[var(--text-primary)]">
+              <div className="text-2xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
                 1,000+
               </div>
+              <div className="text-[11px] text-[var(--text-secondary)] font-sans">
+                Attendees Coordinated
+              </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-card)] space-y-1">
+            <div className="p-4 sm:p-5 space-y-1">
               <div className="text-[10px] text-[var(--text-secondary)] uppercase flex items-center gap-1.5">
-                <FiCalendar className="w-3 h-3 text-[var(--accent)]" />
-                <span>Events</span>
+                <FiCalendar className="w-3 h-3 text-[var(--accent-primary)]" />
+                <span>MAJOR EVENTS</span>
               </div>
-              <div className="text-sm sm:text-base font-semibold leading-snug font-sans text-[var(--text-primary)]">
+              <div className="text-base lg:text-lg font-semibold leading-snug font-sans text-[var(--text-primary)] pt-0.5">
                 Vizag Navy Marathon & Yogandhra
               </div>
             </div>
           </div>
-        </Card>
+        </div>
 
-        {/* Right Column (lg:col-span-5): Full Bento Visual Card with Single Full-Width Photo */}
-        <Card className="lg:col-span-5 p-6 flex flex-col justify-between border-[var(--border-card)] overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[var(--border-card)] pb-3 mb-4">
-            <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-              On-Ground Event Operations
-            </span>
-          </div>
-
-          <div className="w-full my-auto">
+        {/* Right Column (lg:col-span-5): Single Framed Photograph with Overlaid Frosted Caption Bar */}
+        <div className="lg:col-span-5 swiss-glass rounded-2xl p-3 relative overflow-hidden flex flex-col justify-between">
+          <div className="relative w-full h-full min-h-[300px] sm:min-h-[340px] rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-black/40">
             {volunteerPhotos.map((photo, i) => (
               <div
                 key={i}
                 onClick={() => setSelectedImg(photo)}
-                className="group relative w-full h-full min-h-[260px] rounded-lg overflow-hidden border border-[var(--border-card)] cursor-pointer bg-black/40 shadow-sm"
+                className="group relative w-full h-full cursor-pointer"
                 title="Click to view full photo"
               >
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-full min-h-[260px] object-cover rounded-lg group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
                     e.currentTarget.src = '/images/headshot.jpg';
                   }}
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-xs font-mono text-white backdrop-blur-[2px]">
-                  <span>Preview Photo</span>
+                
+                {/* Overlaid Frosted Glass Caption Bar inside photo frame */}
+                <div className="absolute bottom-4 left-4 right-4 px-4 py-2.5 rounded-lg bg-[#050707]/75 backdrop-blur-md border border-white/15 text-xs font-mono text-white flex items-center justify-between shadow-lg">
+                  <span className="font-semibold tracking-wide">ON-GROUND EVENT OPERATIONS</span>
+                  <span className="text-[var(--accent-primary)] font-bold">LIVE OPS</span>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-[var(--border-card)] mt-4 flex items-center justify-between text-xs text-[var(--text-secondary)]">
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] mt-2 flex items-center justify-between text-[11px] text-[var(--text-secondary)] px-1">
             <span>Directing crowd orientation and safety</span>
-            <span className="theme-accent font-bold">Live Operations</span>
+            <span className="text-[var(--accent-primary)] font-bold">2024 - PRESENT</span>
           </div>
-        </Card>
+        </div>
 
       </div>
 
@@ -145,13 +148,13 @@ export default function Volunteering() {
               className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 cursor-pointer"
             >
               <motion.div
-                initial={{ scale: 0.92, opacity: 0 }}
+                initial={{ scale: 0.94, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.92, opacity: 0 }}
+                exit={{ scale: 0.94, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-w-4xl w-full bg-[var(--bg-canvas)] border border-[var(--border-card)] rounded-2xl overflow-hidden shadow-2xl cursor-default"
+                className="relative max-w-4xl w-full bg-[var(--bg-canvas)] border border-[var(--border-strong)] rounded-2xl overflow-hidden shadow-2xl cursor-default"
               >
-                {/* Close Button with 44px touch target */}
+                {/* Close Button with 44px min touch target */}
                 <button
                   onClick={() => setSelectedImg(null)}
                   type="button"
@@ -161,19 +164,24 @@ export default function Volunteering() {
                   <FiX className="w-5 h-5" />
                 </button>
 
-                <div className="w-full max-h-[75vh] bg-black flex items-center justify-center">
+                <div className="w-full max-h-[75vh] bg-black/60 flex items-center justify-center p-2 sm:p-4">
                   <img
                     src={selectedImg.src}
                     alt={selectedImg.alt}
-                    className="w-full h-full max-h-[75vh] object-contain"
+                    className="w-full h-full max-h-[70vh] object-contain rounded-lg"
                   />
                 </div>
 
-                <div className="p-4 bg-[var(--bg-card)] border-t border-[var(--border-card)] flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
-                  <span className="font-semibold text-[var(--text-primary)] font-heading text-sm">
-                    Vizag Volunteers • Event Operations
-                  </span>
-                  <span className="theme-accent font-bold">2024 - Present</span>
+                <div className="p-4 sm:p-5 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                  <div>
+                    <span className="font-bold text-[var(--text-primary)] font-heading text-base block">
+                      Vizag Volunteers • Event Operations
+                    </span>
+                    <span className="text-[var(--text-secondary)]">
+                      Directing safety and logistics across community marathon cohorts
+                    </span>
+                  </div>
+                  <span className="text-[var(--accent-primary)] font-bold">2024 - PRESENT</span>
                 </div>
               </motion.div>
             </motion.div>

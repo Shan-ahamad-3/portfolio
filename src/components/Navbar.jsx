@@ -4,10 +4,12 @@ import ThemeToggle from './ui/ThemeToggle';
 import { profile } from '../data/resume';
 
 const navLinks = [
-  { label: 'Foundations', href: '#skills' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Leadership', href: '#volunteering' },
-  { label: 'Pursuits', href: '#pursuits' },
+  { label: 'MILESTONES', href: '#milestones' },
+  { label: 'DELIVERABLES', href: '#projects' },
+  { label: 'FOUNDATIONS', href: '#skills' },
+  { label: 'CREDENTIALS', href: '#certifications' },
+  { label: 'LEADERSHIP', href: '#volunteering' },
+  { label: 'PURSUITS', href: '#pursuits' },
 ];
 
 export default function Navbar({ activeSection, theme, toggleTheme, onOpenContact }) {
@@ -25,19 +27,27 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenContac
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[var(--bg-canvas)]/90 backdrop-blur-md border-b border-[var(--border-card)] transition-colors">
-      <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-2xl transition-colors">
+      <div className="max-w-[1140px] mx-auto flex items-center justify-between h-16 px-4 sm:px-6">
         
-        {/* Brand Text anchored neatly to the far left edge */}
+        {/* Left: ZEESHAN. with Glacial Ice Blue period and // ARCHITECT tag */}
         <a 
           href="#" 
-          className="font-bold text-lg sm:text-xl font-heading text-[var(--text-primary)] tracking-tight hover:opacity-90 transition-opacity whitespace-nowrap"
+          className="flex items-center gap-2 group whitespace-nowrap"
         >
-          ZEESHAN<span className="text-[var(--accent)] font-extrabold">.</span>
+          <span className="font-bold text-lg sm:text-xl font-heading text-[var(--text-primary)] tracking-tight">
+            ZEESHAN<span className="text-[var(--accent-primary)] font-extrabold">.</span>
+          </span>
+          <span className="hidden sm:inline text-[11px] font-mono tracking-widest text-[var(--text-secondary)] opacity-70 group-hover:opacity-100 transition-opacity">
+            // ARCHITECT
+          </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-3 lg:gap-4" aria-label="Main Navigation">
+        {/* Center: Apple/Swiss Segmented Glass Navigation Bar */}
+        <nav 
+          className="hidden lg:flex items-center p-1 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)]"
+          aria-label="Main Navigation"
+        >
           {navLinks.map((link) => {
             const sectionId = link.href.replace('#', '');
             const isActive = activeSection === sectionId;
@@ -46,60 +56,58 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenContac
               <a
                 key={link.label}
                 href={link.href}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-all duration-200 whitespace-nowrap ${
                   isActive
-                    ? 'theme-accent font-bold bg-[var(--accent-muted)] border border-[var(--accent-border)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'bg-[var(--bg-surface)] text-[var(--accent-primary)] font-bold shadow-xs border border-[var(--border-subtle)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]/50'
                 }`}
               >
                 {link.label}
               </a>
             );
           })}
+        </nav>
 
-          <div className="h-4 w-[1px] bg-[var(--border-card)] mx-1" />
-
-          {/* Contact Button */}
+        {/* Right: Actions */}
+        <div className="hidden sm:flex items-center gap-2.5">
+          {/* Contact Trigger */}
           <button
             onClick={handleContactClick}
             type="button"
-            className="px-4 py-2 rounded-lg text-xs font-mono font-medium text-[var(--text-primary)] border border-[var(--border-card)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+            className="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer whitespace-nowrap"
           >
-            Contact
+            CONTACT
           </button>
 
-          {/* Download Resume (PDF) */}
+          {/* Crisp Resume (PDF) Glass Button */}
           <a
             href={profile.resumeFile}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold theme-accent-bg text-[#090a0f] transition-all whitespace-nowrap shadow-xs hover:opacity-90"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-bold border border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#050707] transition-all whitespace-nowrap shadow-xs"
             title="Download verified resume (PDF)"
           >
             <FiFileText className="w-3.5 h-3.5" />
-            <span>Download Resume (PDF)</span>
+            <span>RESUME (PDF)</span>
           </a>
 
-          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-        </nav>
+          {/* Theme Toggle (44x44px minimum touch target) */}
+          <div className="min-h-[44px] min-w-[44px] flex items-center justify-center">
+            <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+          </div>
+        </div>
 
         {/* Mobile Navigation Controls */}
-        <div className="flex items-center gap-2 md:hidden">
-          <button
-            onClick={handleContactClick}
-            type="button"
-            className="px-3 py-1.5 rounded-lg text-xs font-mono text-[var(--text-primary)] border border-[var(--border-card)]"
-          >
-            Contact
-          </button>
-          
-          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+        <div className="flex items-center gap-2 lg:hidden">
+          <div className="min-h-[44px] min-w-[44px] flex items-center justify-center">
+            <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+          </div>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             type="button"
             aria-label="Toggle navigation menu"
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-muted)] transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             {mobileMenuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
           </button>
@@ -108,27 +116,34 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenContac
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[var(--border-card)] bg-[var(--bg-canvas)] px-6 py-4 space-y-2">
+        <div className="lg:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-6 py-4 space-y-2">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={handleNavClick}
-              className="block px-3 py-2 rounded-md text-sm font-mono text-[var(--text-secondary)] hover:bg-[var(--accent-muted)] hover:text-[var(--accent)] transition-colors"
+              className="block px-3 py-2.5 rounded-md text-xs font-mono tracking-wider text-[var(--text-secondary)] hover:bg-[var(--accent-muted)] hover:text-[var(--accent-primary)] transition-colors"
             >
               {link.label}
             </a>
           ))}
-          <div className="pt-2 flex flex-col gap-2">
+          <div className="pt-3 flex flex-col gap-2.5">
+            <button
+              onClick={handleContactClick}
+              type="button"
+              className="w-full min-h-[44px] py-2.5 rounded-lg text-xs font-mono font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] text-center"
+            >
+              CONTACT
+            </button>
             <a
               href={profile.resumeFile}
               target="_blank"
               rel="noreferrer"
               onClick={handleNavClick}
-              className="flex items-center justify-center gap-2 py-2.5 rounded-lg theme-accent-bg text-[#090a0f] font-bold font-mono text-xs"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-bold font-mono text-xs"
             >
               <FiFileText className="w-4 h-4" />
-              <span>Download Resume (PDF)</span>
+              <span>RESUME (PDF)</span>
             </a>
           </div>
         </div>

@@ -52,31 +52,25 @@ export default function App() {
   }, [showBootIntro]);
 
   return (
-    <div className={`relative min-h-screen overflow-x-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent)] selection:text-[#030407] transition-colors duration-300 ${hasCompletedIntro ? 'animate-portfolio-in' : ''}`}>
+    <div className={`relative min-h-screen overflow-x-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent-primary)] selection:text-[#050707] transition-colors duration-300 ${hasCompletedIntro ? 'animate-portfolio-in' : ''}`}>
       
-      {/* Fixed Ambient Background Wrapper: Subtle Dot Matrix & Blurred Geometric Orbs */}
+      {/* Direction 2 Atmospheric Swiss Grid Canvas */}
       <div 
         aria-hidden="true" 
         className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden"
       >
-        {/* Subtle dot-matrix background grid */}
-        <div 
-          className="absolute inset-0 opacity-40 dark:opacity-30"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px)',
-            backgroundSize: '24px 24px'
-          }}
-        />
+        {/* Subtle architectural Swiss blueprint hairline grid (64px x 64px) */}
+        <div className="absolute inset-0 swiss-blueprint-grid opacity-70" />
 
-        {/* Ambient Blurred Geometric Orbs */}
-        {/* 1. Acid Lime Orb (Top-Left) */}
-        <div className="absolute top-[-10%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#BAFF29]/12 blur-[130px]" />
+        {/* Ambient Restrained Glacial Ice Blue (#38BDF8/10) and Chrome (#D8D8D8/08) Light */}
+        {/* Top-Left Glacial Ice Glow */}
+        <div className="absolute top-[-5%] left-[-5%] w-[480px] h-[480px] rounded-full bg-[#38BDF8]/10 blur-[140px]" />
 
-        {/* 2. Electric Violet Orb (Mid-Right) */}
-        <div className="absolute top-[35%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#8B5CF6]/15 blur-[130px]" />
+        {/* Mid-Right Chrome Silver Glow */}
+        <div className="absolute top-[35%] right-[-10%] w-[520px] h-[520px] rounded-full bg-[#D8D8D8]/08 blur-[150px]" />
 
-        {/* 3. Acid Lime & Violet Blend Orb (Bottom-Center) */}
-        <div className="absolute bottom-[-10%] left-[25%] w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-[#BAFF29]/10 via-[#8B5CF6]/12 to-transparent blur-[140px]" />
+        {/* Bottom-Center Glacial Frost Blend */}
+        <div className="absolute bottom-[-10%] left-[20%] w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-[#38BDF8]/08 via-[#A0CED9]/06 to-transparent blur-[160px]" />
       </div>
 
       {/* 1. Terminal Boot Intro (plays once per session) */}
@@ -84,7 +78,7 @@ export default function App() {
         <TerminalBootIntro onComplete={handleBootComplete} />
       )}
 
-      {/* 2. Sticky Navbar with Reliable Contact Trigger */}
+      {/* 2. Precision Glass Navbar */}
       <Navbar 
         activeSection={activeSection} 
         theme={theme} 
@@ -109,7 +103,7 @@ export default function App() {
         onClose={() => setIsContactOpen(false)} 
       />
 
-      {/* 5. Minimal Code-Comment Footer */}
+      {/* 5. High-Contrast Swiss Colophon Footer */}
       <Footer />
 
     </div>
