@@ -35,6 +35,8 @@ This is the personal portfolio website for **Mohammad Zeeshan Ahamad** (`B.Sc. C
 - **`package.json`** — Lists project dependencies (`react`, `framer-motion`, `tailwindcss`, `vite`, etc.) and scripts (`dev`, `build`, `lint`, `preview`).
 - **`.gitignore`** — Controls which files/folders Git ignores (such as `node_modules`, build output, and local environment files).
 - **`PORTFOLIO_LOG.md`** — This documentation and chronological change log.
+- **`DESIGN.md`** — Design system reference (typography, Dark/Light palettes, color discipline, section layout map, layout math, and motion rules) derived from `.agents/rules/portfolio-rules.md`.
+- **`.impeccable/config.json`** — Project configuration for the Impeccable skill (design hook disabled via `/impeccable hooks off`).
 
 ### Data & Hooks (`src/`)
 - **`src/data/resume.js`** — Central data file holding verified facts: profile info, education history, Data Analytics internship details (schema, Python IQR snippet, metrics), hackathon web project, skills, certifications, volunteering, and pursuits.
@@ -107,3 +109,13 @@ This is the personal portfolio website for **Mohammad Zeeshan Ahamad** (`B.Sc. C
    - Synced both Navbar and Footer to the exact same 6 links and labels: `Milestones` (`#milestones`), `Projects` (`#projects`), `Foundations` (`#skills`), `Certifications` (`#certifications`), `Leadership` (`#volunteering`), `Pursuits` (`#pursuits`).
 9. **Documentation & Rules (`PORTFOLIO_LOG.md`, `.agents/rules/portfolio-rules.md`):**
    - Created `PORTFOLIO_LOG.md` and added `## 4. Mandatory Automatic Logging` to `.agents/rules/portfolio-rules.md`.
+
+### 2026-11-26 — Impeccable Hook Config & `DESIGN.md` Creation (`direction-5-refined`)
+**Why:** Silenced the `.codex/hooks.json` diagnostic finding and documented the Direction 5 design system in `DESIGN.md` ahead of the upcoming visual/editorial refactoring pass.
+
+**Files touched:** `.impeccable/config.json` (via `impeccable hooks off`), `DESIGN.md` (created), `PORTFOLIO_LOG.md` (updated).
+
+**What changed:**
+- Ran `impeccable hooks off`, writing `hook.enabled: false` to `.impeccable/config.json` so new edits will not trigger the automatic design hook.
+- Created `DESIGN.md` strictly from `.agents/rules/portfolio-rules.md`, documenting typography (`Bricolage Grotesque` + `Manrope`), Dark/Light palettes, color discipline, the `01–06` section layout map, layout math (`4px/8px` grid, `R_inner = R_outer - Padding`, `44x44px` touch targets), and GPU-safe motion rules.
+- Left all `src/` files untouched.
