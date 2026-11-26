@@ -7,7 +7,7 @@ const foundations = [
     num: "01",
     category: "Core Languages",
     icon: FiCode,
-    description: "Algorithmic computation, object-oriented design, and foundational scripting.",
+    description: "Python programming, object-oriented design, and automation scripts.",
     skills: [
       "Python 3.x",
       "Object-Oriented Programming (OOP)",
@@ -19,21 +19,21 @@ const foundations = [
     num: "02",
     category: "Data Science & Analytics",
     icon: FiDatabase,
-    description: "Statistical distributions, numerical matrices, and exploratory pipelines.",
+    description: "Data cleaning, exploratory analysis, and relational SQL queries.",
     skills: [
       "Pandas",
       "NumPy",
       "Matplotlib",
       "SQL (PostgreSQL / Relational)",
       "EDA & IQR Scrubbing",
-      "Statistical Hygiene"
+      "Data Validation"
     ]
   },
   {
     num: "03",
     category: "Web Fundamentals",
     icon: FiLayout,
-    description: "Accessible semantic structure, responsive luxury styling, and reactive state.",
+    description: "Semantic HTML, utility CSS styling, and responsive React interfaces.",
     skills: [
       "HTML5",
       "CSS3",
@@ -47,7 +47,7 @@ const foundations = [
     num: "04",
     category: "Developer Tools & Infrastructure",
     icon: FiCpu,
-    description: "Version-controlled development, command-line tooling, and modern bundling.",
+    description: "Version control, command-line workflows, and frontend build tooling.",
     skills: [
       "Git & GitHub",
       "VS Code",

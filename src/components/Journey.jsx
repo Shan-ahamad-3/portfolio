@@ -1,4 +1,4 @@
-import { FiCalendar, FiArrowUpRight } from 'react-icons/fi';
+import { FiCalendar } from 'react-icons/fi';
 import Section from './ui/Section';
 import Card from './ui/Card';
 import { education } from '../data/resume';
@@ -14,10 +14,8 @@ export default function Journey() {
       stage: bsc.stage,
       school: bsc.school,
       period: bsc.year,
-      desc: 'Specialized in core Computer Science fundamentals, analytical computing, and automated Python data engineering pipelines.',
       metrics: [
-        { label: '80% Aggregate', primary: true },
-        { label: '9.00 SGPA Final Semester', primary: false }
+        { label: '80% Aggregate • 9.00 SGPA Final Sem', primary: true }
       ]
     },
     {
@@ -25,7 +23,6 @@ export default function Journey() {
       stage: inter.stage,
       school: inter.school,
       period: inter.year,
-      desc: 'Mathematics, Physics & Chemistry focus building analytical rigor, algorithmic problem solving, and quantitative reasoning.',
       metrics: [
         { label: '62% Aggregate', primary: false }
       ]
@@ -35,7 +32,6 @@ export default function Journey() {
       stage: ssc.stage,
       school: ssc.school,
       period: ssc.year,
-      desc: 'Secondary school foundational curriculum completed with top academic distinction and distinction in mathematics.',
       metrics: [
         { label: '99% Aggregate', primary: true }
       ]
@@ -46,8 +42,7 @@ export default function Journey() {
     <Section 
       id="milestones" 
       indexLabel="01 // ACADEMIC MILESTONES"
-      title="Academic Ledger" 
-      subtitle="Structured educational trajectory building from foundational mathematics to Computer Science."
+      title="Academic Ledger"
     >
       {/* 3-Column Architectural Ledger: Compact, uniform height */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -76,9 +71,6 @@ export default function Journey() {
                 <h3 className="text-xl font-bold font-heading text-[var(--text-primary)] leading-snug">
                   {item.school}
                 </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed pt-1">
-                  {item.desc}
-                </p>
               </div>
             </div>
 

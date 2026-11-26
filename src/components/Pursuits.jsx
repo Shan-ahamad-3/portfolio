@@ -12,13 +12,13 @@ const clockNodes = [
     title: 'Chess',
     name: 'Chess',
     angle: 0,
-    subtitle: 'Strategy & Calculation',
+    subtitle: 'District-Level Competitor',
     icon: FaChessKnight,
     image: '/images/pursuits/chess.jpg',
-    lead: 'Strategic thinking under rigid clock constraints, positional pawn structures, and anticipating deep multi-move tactical trees.',
+    lead: 'District-level chess player focused on opening fundamentals, pattern recognition, and time management.',
     bullets: [
-      'Positional calculation and tactical endgame planning',
-      'Rapid decision-making under strict blitz and rapid time controls'
+      'Competed in district-level rapid and classical tournaments',
+      'Regular practice in endgame calculation and positional play'
     ]
   },
   {
@@ -26,13 +26,13 @@ const clockNodes = [
     title: 'Karate',
     name: 'Karate',
     angle: 90,
-    subtitle: 'Discipline & Form',
+    subtitle: 'Brown Belt • National-Level Competitor',
     icon: FaFistRaised,
     image: '/images/pursuits/karate.jpg',
-    lead: 'Brown Belt Dan 3 Practitioner in Shotokan Karate. Grounded in repetitive execution, physical conditioning, and rigorous martial discipline.',
+    lead: 'Brown Belt practitioner in Shotokan Karate and national-level competitor grounded in consistent training and discipline.',
     bullets: [
-      'National-level Karate competitor (ages 15–16) with focus on kata precision and kumite sparring.',
-      'Daily practice emphasizing kata precision, breath cadence, and posture control'
+      'Competed at the national level in both kata (forms) and kumite (sparring)',
+      'Focused on technique fundamentals, balance, and breath control'
     ]
   },
   {
@@ -40,13 +40,13 @@ const clockNodes = [
     title: 'Badminton',
     name: 'Badminton',
     angle: 180,
-    subtitle: 'Agility & Reflexes',
+    subtitle: 'Recreational Hobby',
     icon: GiShuttlecock,
     image: '/images/pursuits/badminton.jpg',
-    lead: 'High-cadence cardiovascular endurance, split-step court movement, and precise shot placement along deep tramlines.',
+    lead: 'Played regularly as a hobby for fitness, quick reflexes, and friendly singles and doubles matches.',
     bullets: [
-      'Explosive lateral mobility and reaction speed drills',
-      'Singles court coverage and disciplined shot selection'
+      'Casual court sessions focused on footwork and stamina',
+      'Enjoying fast-paced rallies and defensive returns'
     ]
   },
   {
@@ -54,13 +54,13 @@ const clockNodes = [
     title: 'Literature',
     name: 'Literature',
     angle: 270,
-    subtitle: 'Introspection & Focus',
+    subtitle: 'Poetry & Non-Fiction',
     icon: GiOpenBook,
     image: '/images/pursuits/literature.jpg',
-    lead: 'Curated reading across operational discipline, biographical retrospectives, and introspective poetry to maintain intellectual equilibrium.',
+    lead: 'Avid reader of introspective poetry and practical non-fiction, alongside writing original verse in Hindi and English.',
     bullets: [
-      'Deep reading habits centered on operational clarity and biographies',
-      'Reflective prose and contemplative poetry exploring composure'
+      'Reading contemplative poetry by Mary Oliver and Rupi Kaur',
+      'Writing reflective Hindi and English poetry alongside non-fiction'
     ]
   }
 ];
@@ -122,8 +122,7 @@ export default function Pursuits() {
               {/* Central Chrono Hub */}
               <div className="relative z-10 w-20 h-20 rounded-full bg-[var(--bg-canvas)] border-2 border-[var(--border-strong)] flex flex-col items-center justify-center shadow-xl">
                 <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_10px_var(--accent-primary)] animate-pulse mb-1" />
-                <span className="text-[10px] tracking-widest font-bold text-[var(--text-primary)] font-heading">CADENCE</span>
-                <span className="text-[10px] text-[var(--accent-primary)] font-mono">{activeNode.title}</span>
+                <span className="text-[10px] text-[var(--accent-primary)] font-mono font-bold">{activeNode.title}</span>
               </div>
 
               {/* Cardinal Node 1: Top (Chess - 0°) */}
@@ -203,9 +202,6 @@ export default function Pursuits() {
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--accent-primary)] font-bold">
-                  Active Focus
-                </span>
               </div>
 
               {/* Inner Content Grid */}

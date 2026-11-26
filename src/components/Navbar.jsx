@@ -5,7 +5,7 @@ import { profile } from '../data/resume';
 
 const navLinks = [
   { label: 'Milestones', href: '#milestones' },
-  { label: 'Deliverables', href: '#projects' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Foundations', href: '#skills' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Leadership', href: '#volunteering' },

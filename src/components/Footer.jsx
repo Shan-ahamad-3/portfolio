@@ -38,7 +38,19 @@ export default function Footer() {
             href="#certifications" 
             className="min-h-[44px] inline-flex items-center px-2 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
           >
-            Credentials
+            Certifications
+          </a>
+          <a 
+            href="#volunteering" 
+            className="min-h-[44px] inline-flex items-center px-2 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+          >
+            Leadership
+          </a>
+          <a 
+            href="#pursuits" 
+            className="min-h-[44px] inline-flex items-center px-2 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+          >
+            Pursuits
           </a>
           <a 
             href="/resume.pdf" 

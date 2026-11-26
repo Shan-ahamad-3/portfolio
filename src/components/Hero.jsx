@@ -1,4 +1,4 @@
-import { FiGithub, FiLinkedin, FiMail, FiMapPin } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { profile } from '../data/resume';
 
 export default function Hero() {
@@ -10,11 +10,6 @@ export default function Hero() {
 
           {/* Left Column (lg:col-span-8): Editorial Feature Cover */}
           <div className="lg:col-span-8 space-y-7 text-left">
-
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--accent-primary)] shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse" />
-              <span>Available for Python & Data Analytics Roles</span>
-            </div>
 
             {/* Oversized Display Heading in Bricolage Grotesque */}
             <div className="space-y-3">
@@ -28,7 +23,7 @@ export default function Hero() {
 
             {/* Executive Summary */}
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl font-normal">
-              Computer Science graduate specializing in Python data engineering, automated ETL hygiene, and high-performance analytical pipelines. Hands-on experience developing vectorized outlier scrubbing routines with Pandas and architecting responsive web applications with precision viewport scaling.
+              Computer Science graduate focused on Python data processing, statistical cleaning, and web development. Hands-on experience cleaning 100k+ row datasets with Pandas and building responsive web interfaces.
             </p>
 
             {/* Hick's Law 3-Action Bar: 44px min touch targets */}
@@ -77,11 +72,7 @@ export default function Hero() {
               </div>
 
               {/* Architectural Caption Bar */}
-              <div className="pt-3.5 pb-1 px-1 flex items-center justify-between text-xs font-mono font-medium text-[var(--text-secondary)]">
-                <span className="flex items-center gap-1.5 text-[var(--text-primary)]">
-                  <FiMapPin className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-                  <span>VISAKHAPATNAM, IN</span>
-                </span>
+              <div className="pt-3.5 pb-1 px-1 flex items-center justify-end text-xs font-mono font-medium text-[var(--text-secondary)]">
                 <span className="text-[var(--accent-primary)] font-bold">B.SC. CS '26</span>
               </div>
             </div>

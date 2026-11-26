@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiExternalLink, FiGithub, FiTerminal, FiLayers, FiTrendingUp } from 'react-icons/fi';
+import { FiGithub, FiTerminal, FiLayers, FiTrendingUp } from 'react-icons/fi';
 import Section from './ui/Section';
 import Card from './ui/Card';
 import Chip from './ui/Chip';
@@ -13,8 +13,7 @@ export default function Projects() {
     <Section 
       id="projects" 
       indexLabel="02 // INTERNSHIPS & DELIVERABLES"
-      title="Selected Engineering Works" 
-      subtitle="Engineered data pipelines, quantitative outlier filtering, and responsive web platforms."
+      title="Selected Engineering Works"
     >
       <div className="space-y-6">
         
@@ -84,7 +83,7 @@ export default function Projects() {
                         <tr className="text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
                           <th className="pb-2">Field</th>
                           <th className="pb-2">Type</th>
-                          <th className="pb-2">Hygiene Note</th>
+                          <th className="pb-2">Cleaning Note</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -113,7 +112,7 @@ export default function Projects() {
               <div className="space-y-1 border-b border-[var(--border-subtle)] pb-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider font-mono">
                   <FiTrendingUp className="w-4 h-4" />
-                  <span>Impact Ledger</span>
+                  <span>Key Results</span>
                 </div>
                 <h4 className="text-base font-bold font-heading text-[var(--text-primary)]">
                   {internship.blocks.results.headline}
@@ -169,16 +168,6 @@ export default function Projects() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0 self-start md:self-center font-mono">
-            <a
-              href={webProject.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[#FAF3E8] font-bold text-xs transition-all shadow-md"
-            >
-              <FiExternalLink className="w-4 h-4" />
-              <span>Live Deployment</span>
-            </a>
-
             <a
               href={webProject.repoUrl}
               target="_blank"

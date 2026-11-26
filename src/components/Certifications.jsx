@@ -24,7 +24,7 @@ const certList = [
     num: "03",
     title: "Essentials of Generative AI",
     issuer: "Microsoft & DigiSaksham",
-    badge: "Modern Machine Learning & AI Architectures",
+    badge: "Foundational Generative AI Concepts & Prompting",
     image: "/cert-microsoft.jpg"
   }
 ];
