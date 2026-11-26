@@ -3,25 +3,21 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiExternalLink } from 'react-icons/fi';
 import Section from './ui/Section';
-import Card from './ui/Card';
 
 const certList = [
   {
-    num: "01",
     title: "Python Essentials 2",
     issuer: "Cisco Networking Academy",
     badge: "Object-Oriented Programming & File Processing",
     image: "/cert-python.jpg"
   },
   {
-    num: "02",
     title: "Python for Data Science",
     issuer: "Infosys Springboard",
     badge: "Numerical Computing & Statistical Libraries",
     image: "/cert-infosys.jpg"
   },
   {
-    num: "03",
     title: "Essentials of Generative AI",
     issuer: "Microsoft & DigiSaksham",
     badge: "Foundational Generative AI Concepts & Prompting",
@@ -32,7 +28,6 @@ const certList = [
 export default function Certifications() {
   const [lightboxCert, setLightboxCert] = useState(null);
 
-  // Lock body scroll when modal is open
   useEffect(() => {
     if (lightboxCert) {
       document.body.style.overflow = 'hidden';
@@ -47,53 +42,50 @@ export default function Certifications() {
   return (
     <Section 
       id="certifications" 
-      title="Verified Credentials" 
-      index="04"
+      title="Certifications"
+      contextLabel="Verified"
     >
-      {/* 3-Card Certificate Editorial Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {certList.map((cert, idx) => (
-          <Card 
-            key={idx} 
-            className="group rounded-2xl p-4 flex flex-col justify-between hover:border-[var(--accent-secondary)] transition-all duration-300"
+      {/* Full-width 3-Column Archival Gallery with p-2.5 warm archival mats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {certList.map((cert) => (
+          <div 
+            key={cert.title} 
+            className="group flex flex-col space-y-4"
           >
-            {/* Top image preview with nested radius (rounded-lg) */}
-            <div 
+            {/* Deeper warm archival mat (#E6E2D6 Light / #1E2521 Dark) with compact p-2.5 */}
+            <button
+              type="button"
               onClick={() => setLightboxCert(cert)}
-              className="h-48 w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] relative cursor-pointer bg-[var(--bg-canvas)]"
-              title="Click to view full certificate"
+              className="w-full aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] relative cursor-pointer bg-[var(--bg-mat)] p-2.5 transition-colors duration-200 text-left focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-primary)]"
+              aria-label={`View ${cert.title} credential`}
+              title="Click to view credential"
             >
-              <img 
-                src={cert.image} 
-                alt={`${cert.title} certificate preview`} 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-xs font-mono backdrop-blur-[2px]">
-                <span className="font-semibold tracking-wide">Inspect Credential</span>
-                <FiExternalLink className="w-3.5 h-3.5" />
+              <div className="w-full h-full rounded-md border border-[var(--border-subtle)]/70 bg-white/40 dark:bg-black/20 overflow-hidden flex items-center justify-center">
+                <img 
+                  src={cert.image} 
+                  alt={`${cert.title} certificate preview`} 
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                />
               </div>
-            </div>
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 text-white text-xs font-sans">
+                <span className="font-semibold tracking-wide">View Credential</span>
+                <FiExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </div>
+            </button>
 
-            {/* Bottom editorial content */}
-            <div className="pt-4 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase bg-[var(--accent-secondary)]/15 text-[var(--accent-secondary)] border border-[var(--accent-secondary)]/30 font-mono">
-                  {cert.issuer}
-                </span>
-                <span className="text-xs font-mono text-[var(--text-secondary)]">
-                  {cert.num}
-                </span>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold font-heading text-[var(--text-primary)] leading-snug">
-                  {cert.title}
-                </h3>
-                <p className="text-xs text-[var(--text-secondary)] font-sans mt-1">
-                  {cert.badge}
-                </p>
-              </div>
+            {/* Aligned metadata and 2-line subtitle heights */}
+            <div className="flex-1 flex flex-col space-y-1.5">
+              <span className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+                {cert.issuer}
+              </span>
+              <h3 className="font-display text-lg sm:text-[19px] font-semibold leading-snug text-[var(--text-primary)]">
+                {cert.title}
+              </h3>
+              <p className="font-sans text-[15px] sm:text-[15.5px] leading-[1.68] text-[var(--text-secondary)] min-h-[3.25rem]">
+                {cert.badge}
+              </p>
             </div>
-          </Card>
+          </div>
         ))}
       </div>
 
@@ -103,19 +95,18 @@ export default function Certifications() {
           {lightboxCert && (
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.2 } }}
+              exit={{ opacity: 0, transition: { duration: 0.1 } }}
               onClick={() => setLightboxCert(null)}
               className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
             >
               <motion.div
-                initial={{ scale: 0.94, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.94, opacity: 0 }}
+                initial={{ scale: 0.95, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
+                exit={{ scale: 0.95, opacity: 0, transition: { duration: 0.1 } }}
                 onClick={(e) => e.stopPropagation()}
                 className="relative max-w-4xl w-full bg-[var(--bg-canvas)] border border-[var(--border-strong)] rounded-2xl overflow-hidden shadow-2xl cursor-default"
               >
-                {/* Close Button with 44px min touch target */}
                 <button
                   onClick={() => setLightboxCert(null)}
                   type="button"
@@ -125,7 +116,7 @@ export default function Certifications() {
                   <FiX className="w-5 h-5" />
                 </button>
 
-                <div className="w-full max-h-[75vh] bg-black/50 flex items-center justify-center p-2 sm:p-4">
+                <div className="w-full max-h-[75vh] bg-[var(--bg-mat)] flex items-center justify-center p-4 sm:p-6">
                   <img
                     src={lightboxCert.image}
                     alt={lightboxCert.title}
@@ -133,17 +124,17 @@ export default function Certifications() {
                   />
                 </div>
 
-                <div className="p-4 sm:p-5 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <div className="p-4 sm:p-5 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs font-sans">
                   <div>
-                    <span className="font-bold text-[var(--text-primary)] font-heading text-base block">
+                    <span className="font-semibold text-[var(--text-primary)] font-display text-base block">
                       {lightboxCert.title}
                     </span>
                     <span className="text-[var(--text-secondary)]">
                       Issued by {lightboxCert.issuer}
                     </span>
                   </div>
-                  <span className="px-3 py-1 rounded-md bg-[var(--accent-secondary)]/15 text-[var(--accent-secondary)] font-bold">
-                    Official Verification
+                  <span className="px-3 py-1 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-medium">
+                    Verified Credential
                   </span>
                 </div>
               </motion.div>

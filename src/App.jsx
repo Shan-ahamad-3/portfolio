@@ -14,12 +14,12 @@ import ContactModal from './components/ContactModal';
 import Footer from './components/Footer';
 
 const sectionIds = [
-  'milestones',
+  'education',
   'projects',
-  'skills',
+  'stack',
   'certifications',
   'volunteering',
-  'pursuits'
+  'interests'
 ];
 
 export default function App() {
@@ -52,38 +52,19 @@ export default function App() {
   }, [showBootIntro]);
 
   return (
-    <div className={`relative min-h-screen overflow-x-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent-primary)] selection:text-[#FAF3E8] transition-colors duration-300 ${hasCompletedIntro ? 'animate-portfolio-in' : ''}`}>
+    <div className={`relative min-h-screen overflow-x-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent-primary)] selection:text-[var(--text-on-accent)] transition-colors duration-250 ${hasCompletedIntro ? 'animate-portfolio-in' : ''}`}>
       
-      {/* Editorial Atmospheric Canvas: Architectural hairlines & warm ambient radial glows */}
+      {/* Editorial Architectural Canvas: Subtle vertical guide hairlines */}
       <div 
         aria-hidden="true" 
         className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden"
       >
-        {/* Subtle architectural vertical guide lines */}
-        <div className="max-w-[1140px] h-full mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-4 md:grid-cols-12 pointer-events-none opacity-20 dark:opacity-15">
+        <div className="max-w-5xl h-full mx-auto px-6 grid grid-cols-4 md:grid-cols-12 pointer-events-none opacity-25 dark:opacity-20">
           <div className="border-r border-[var(--border-subtle)] h-full col-span-1 hidden md:block" />
           <div className="border-r border-[var(--border-subtle)] h-full col-span-3 hidden md:block" />
           <div className="border-r border-[var(--border-subtle)] h-full col-span-4" />
           <div className="border-r border-[var(--border-subtle)] h-full col-span-4" />
         </div>
-
-        {/* Ambient Warm Glow 1: Burnt Amber (Top-Right) */}
-        <div 
-          className="absolute top-[-10%] right-[-5%] w-[550px] h-[550px] rounded-full blur-[140px] opacity-25 dark:opacity-20 transition-all duration-700"
-          style={{ backgroundColor: 'var(--accent-primary)' }}
-        />
-
-        {/* Ambient Warm Glow 2: Sage / Editorial Teal (Mid-Left) */}
-        <div 
-          className="absolute top-[40%] left-[-10%] w-[500px] h-[500px] rounded-full blur-[140px] opacity-20 dark:opacity-15 transition-all duration-700"
-          style={{ backgroundColor: 'var(--accent-secondary)' }}
-        />
-
-        {/* Ambient Warm Glow 3: Champagne / Coral Blend (Bottom-Center) */}
-        <div 
-          className="absolute bottom-[-10%] left-[30%] w-[600px] h-[600px] rounded-full blur-[150px] opacity-15 dark:opacity-10 transition-all duration-700"
-          style={{ backgroundColor: 'var(--accent-highlight)' }}
-        />
       </div>
 
       {/* 1. Terminal Boot Intro (plays once per session) */}
@@ -91,7 +72,7 @@ export default function App() {
         <TerminalBootIntro onComplete={handleBootComplete} />
       )}
 
-      {/* 2. Sticky Navbar with Reliable Contact Trigger */}
+      {/* 2. Sticky Editorial Navbar */}
       <Navbar 
         activeSection={activeSection} 
         theme={theme} 
@@ -116,7 +97,7 @@ export default function App() {
         onClose={() => setIsContactOpen(false)} 
       />
 
-      {/* 5. Minimal Code-Comment Footer */}
+      {/* 5. Consolidated Editorial Footer */}
       <Footer />
 
     </div>

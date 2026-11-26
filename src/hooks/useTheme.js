@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 
 /**
- * Custom hook to manage color mode ('dark' vs 'light') separately from palette selection,
- * setting document.documentElement attribute 'data-mode' and toggling '.dark' class cleanly.
+ * Custom hook to manage color mode ('light' default vs 'dark'),
+ * setting document.documentElement 'data-mode' and toggling '.dark'/'.light' classes,
+ * and persisting user selection in localStorage.
  */
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'dark';
+    if (typeof window === 'undefined') return 'light';
     const saved = localStorage.getItem('app-color-mode');
-    if (saved) return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (saved === 'light' || saved === 'dark') return saved;
+    return 'light';
   });
 
   useEffect(() => {

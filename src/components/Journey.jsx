@@ -1,7 +1,24 @@
-import { FiCalendar } from 'react-icons/fi';
+import { motion } from 'framer-motion';
 import Section from './ui/Section';
-import Card from './ui/Card';
 import { education } from '../data/resume';
+
+const listVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.05
+    }
+  }
+};
+
+const rowVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
+  }
+};
 
 export default function Journey() {
   const bsc = education.find((e) => e.stage.includes('B.Sc')) || education[2];
@@ -10,88 +27,70 @@ export default function Journey() {
 
   const milestones = [
     {
-      numeral: '01',
       stage: bsc.stage,
       school: bsc.school,
       period: bsc.year,
-      metrics: [
-        { label: '80% Aggregate • 9.00 SGPA Final Sem', primary: true }
-      ]
+      score: '80% Aggregate • 9.00 SGPA Final Sem'
     },
     {
-      numeral: '02',
       stage: inter.stage,
       school: inter.school,
       period: inter.year,
-      metrics: [
-        { label: '62% Aggregate', primary: false }
-      ]
+      score: '62% Aggregate'
     },
     {
-      numeral: '03',
       stage: ssc.stage,
       school: ssc.school,
       period: ssc.year,
-      metrics: [
-        { label: '99% Aggregate', primary: true }
-      ]
+      score: '99% Aggregate'
     }
   ];
 
   return (
     <Section 
-      id="milestones" 
-      indexLabel="01 // ACADEMIC MILESTONES"
-      title="Academic Ledger"
+      id="education" 
+      title="Education"
+      contextLabel="2021 — 2026"
+      contextMono
     >
-      {/* 3-Column Architectural Ledger: Compact, uniform height */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        {milestones.map((item) => (
-          <Card 
-            key={item.numeral}
-            className="p-6 md:p-7 flex flex-col justify-between border-[var(--border-subtle)] bg-[var(--bg-surface)] backdrop-blur-xl hover:border-[var(--border-strong)] transition-all duration-300 shadow-sm"
+      {/* Full-width 3-Column Horizontal Ledger separated by vertical hairline dividers */}
+      <motion.div
+        variants={listVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        className="grid grid-cols-1 md:grid-cols-3 gap-8"
+      >
+        {milestones.map((item, idx) => (
+          <motion.div
+            key={item.stage}
+            variants={rowVariants}
+            className={`flex flex-col justify-between ${
+              idx > 0
+                ? 'pt-6 border-t border-[var(--border-subtle)] md:pt-0 md:border-t-0 md:border-l md:border-[var(--border-subtle)] md:pl-8'
+                : ''
+            }`}
           >
-            <div>
-              {/* Top: Large Editorial Index Numeral + Timeframe pill */}
-              <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 mb-5">
-                <span className="font-heading font-extrabold text-3xl sm:text-4xl text-[var(--accent-primary)] leading-none">
-                  {item.numeral}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                  <FiCalendar className="w-3 h-3 text-[var(--accent-primary)]" />
-                  <span className="whitespace-nowrap">{item.period}</span>
-                </span>
+            <div className="space-y-2">
+              <div className="font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+                {item.period}
               </div>
-
-              {/* Middle: Stage & Institution */}
-              <div className="space-y-2 mb-4">
-                <span className="text-xs uppercase tracking-wider font-bold text-[var(--accent-secondary)] font-mono">
-                  {item.stage}
-                </span>
-                <h3 className="text-xl font-bold font-heading text-[var(--text-primary)] leading-snug">
-                  {item.school}
-                </h3>
-              </div>
+              <h3 className="font-display text-lg sm:text-[19px] font-semibold leading-snug text-[var(--text-primary)]">
+                {item.stage}
+              </h3>
+              <p className="font-sans text-[15px] sm:text-[15.5px] leading-[1.68] text-[var(--text-secondary)]">
+                {item.school}
+              </p>
             </div>
 
-            {/* Bottom: Hairline Footer with clean score badges */}
-            <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2">
-              {item.metrics.map((m, idx) => (
-                <span 
-                  key={idx}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shadow-xs ${
-                    m.primary
-                      ? 'bg-[var(--accent-primary)] text-[#FAF3E8]'
-                      : 'bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)]'
-                  }`}
-                >
-                  {m.label}
-                </span>
-              ))}
+            <div className="pt-5 mt-auto">
+              <span className="inline-block px-3.5 py-1.5 rounded-lg text-xs font-medium font-mono bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] whitespace-nowrap">
+                {item.score}
+              </span>
             </div>
-          </Card>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }

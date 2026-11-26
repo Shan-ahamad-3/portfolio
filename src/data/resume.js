@@ -50,7 +50,7 @@ export const experience = [
     blocks: {
       rawData: {
         title: "Cleaned Hospital Records Schema",
-        records: "100,000+ Records Processed",
+        records: "100K+ Records Processed",
         schema: [
           { field: "Appointment_ID", type: "VARCHAR(16)", note: "Primary tracking key" },
           { field: "Patient_Age", type: "INT", note: "Cleaned via IQR (0-105 range)" },
@@ -65,12 +65,21 @@ import numpy as np
 # Vectorized IQR Outlier Filtering Routine
 q1, q3 = df['waiting_days'].quantile([0.25, 0.75])
 iqr = q3 - q1
-df_clean = df[(df['waiting_days'] >= (q1 - 1.5 * iqr)) & (df['waiting_days'] <= (q3 + 1.5 * iqr))].copy()
-df_clean['lead_time_bucket'] = pd.cut(df_clean['waiting_days'], bins=[0, 3, 7, 14, 30, np.inf])`,
+lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+
+df_clean = df[
+    (df['waiting_days'] >= lower) &
+    (df['waiting_days'] <= upper)
+].copy()
+
+df_clean['lead_time_bucket'] = pd.cut(
+    df_clean['waiting_days'],
+    bins=[0, 3, 7, 14, 30, np.inf]
+)`,
       results: {
         headline: "IQR Outlier Filtering & Lead-Time Analysis",
         metrics: [
-          { label: "Volume Cleaned", value: "100k+ Records" },
+          { label: "Volume Cleaned", value: "100K+ Records" },
           { label: "Outliers Filtered", value: "4.8% via IQR" },
           { label: "Execution Time", value: "< 1.4s Vectorized" }
         ],
@@ -82,10 +91,11 @@ df_clean['lead_time_bucket'] = pd.cut(df_clean['waiting_days'], bins=[0, 3, 7, 1
 
 export const webProject = {
   title: "Zeeshan Restaurant Website",
-  context: "Adhoc Tech Fusion Hackathon (Nov 2024)",
-  description: "Responsive restaurant website built during a 5-person hackathon sprint using HTML5, Tailwind CSS, and JavaScript.",
-  tech: ["HTML5", "Tailwind CSS", "JavaScript"],
-  repoUrl: "https://github.com/Shan-ahamad-3"
+  context: "Responsive Web Application",
+  description: "Responsive restaurant website built with HTML5, CSS3, and JavaScript—featuring responsive navigation, interactive menu sections, table reservation flows, and a mobile-first layout.",
+  tech: ["HTML5", "CSS3", "JavaScript"],
+  liveUrl: "https://zeeshan-resto.vercel.app",
+  repoUrl: "https://github.com/Shan-ahamad-3/Resto-repo"
 };
 
 export const skills = {
@@ -140,31 +150,31 @@ export const pursuits = [
     shortDir: "NW",
     name: "Chess", 
     image: "/images/pursuits/chess.jpg", 
-    tagline: "District-Level Competitor",
-    context: "District-level chess player focused on opening fundamentals, pattern recognition, and time management." 
+    tagline: "District-Level Player",
+    context: "I love playing chess—whether it's a slow, thoughtful game over the board or a quick online match between tasks. I've played in district-level tournaments too, and I'm always open for a good game if you play." 
   },
   { 
     direction: "Northeast",
     shortDir: "NE",
     name: "Karate", 
     image: "/images/pursuits/karate.jpg", 
-    tagline: "Brown Belt • National-Level Competitor",
-    context: "Brown Belt practitioner in Shotokan Karate and national-level competitor grounded in consistent training and discipline." 
+    tagline: "National-Level Brown Belt",
+    context: "I've trained in karate up to a national-level brown belt, which helps me stay active and maintain my composure." 
   },
   { 
     direction: "Southwest",
     shortDir: "SW",
     name: "Badminton", 
     image: "/images/pursuits/badminton.jpg", 
-    tagline: "Recreational Hobby",
-    context: "Played regularly as a hobby for fitness, quick reflexes, and friendly singles and doubles matches." 
+    tagline: "Singles & Doubles",
+    context: "Nothing beats a good game of badminton with friends after hours in front of a screen. Always up for a lively singles or doubles rally." 
   },
   { 
     direction: "Southeast",
     shortDir: "SE",
-    name: "Literature", 
+    name: "Reading & Poetry", 
     image: "/images/pursuits/literature.jpg", 
-    tagline: "Poetry & Non-Fiction",
-    context: "Avid reader of introspective poetry and practical non-fiction, alongside writing original verse in Hindi and English." 
+    tagline: "Books & Verse",
+    context: "When things slow down, I enjoy reading good non-fiction and poetry—especially Mary Oliver and Rupi Kaur—and occasionally writing quiet verses of my own in English and Hindi." 
   }
 ];

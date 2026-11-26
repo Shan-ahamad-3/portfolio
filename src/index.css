@@ -1,105 +1,92 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
 @layer base {
+  /* Light Mode (Default: Warm Alabaster & Deep Forest) */
   :root,
-  [data-mode="dark"],
-  html.dark {
-    /* Direction 5: The Warm & Elevated Leader (Dark Mode: Warm Mocha Editorial) */
-    --bg-canvas: #140E0C;                 /* 60% Deep Espresso Mocha */
-    --bg-surface: rgba(46, 31, 27, 0.65); /* 30% Warm Espresso Glass with blur */
-    --bg-elevated: rgba(68, 46, 40, 0.75);
-    --border-subtle: rgba(246, 213, 160, 0.14);
-    --border-strong: rgba(203, 121, 44, 0.45);
-    --text-primary: #FAF3E8;              /* Champagne Ivory */
-    --text-secondary: #C8B6A6;            /* Warm Sand */
-    --accent-primary: #CB792C;            /* 10% Burnt Amber */
-    --accent-primary-hover: #e08b3a;
-    --accent-secondary: #9CAF88;          /* 3rd Element: Sage Green */
-    --accent-secondary-muted: rgba(156, 175, 136, 0.15);
-    --accent-secondary-border: rgba(156, 175, 136, 0.35);
-    --accent-highlight: #F6D5A0;          /* Champagne Gold */
-
-    /* Legacy and utility compatibility */
-    --bg-card: var(--bg-surface);
-    --border-card: var(--border-subtle);
-    --accent: var(--accent-primary);
-    --accent-muted: rgba(203, 121, 44, 0.14);
-    --accent-border: var(--border-strong);
-    color-scheme: dark;
-  }
-
-  /* Direction 5: Light Mode (Warm Editorial Cream, Deep Teal & Coral) */
   [data-mode="light"],
   html.light {
-    --bg-canvas: #F1EEE8;                 /* 60% Warm Editorial Cream */
-    --bg-surface: #FAF8F5;                /* 30% Crisp Alabaster Paper */
-    --bg-elevated: #EFECE6;
-    --border-subtle: rgba(14, 79, 74, 0.14);
-    --border-strong: rgba(204, 85, 0, 0.40);
-    --text-primary: #18181B;              /* Deep Charcoal Espresso */
-    --text-secondary: #57534E;            /* Warm Editorial Slate */
-    --accent-primary: #CC5500;            /* 10% Burnt Coral / Amber */
-    --accent-primary-hover: #b34a00;
-    --accent-secondary: #0E4F4A;          /* 3rd Element: Deep Editorial Teal */
-    --accent-secondary-muted: rgba(14, 79, 74, 0.12);
-    --accent-secondary-border: rgba(14, 79, 74, 0.35);
-    --accent-highlight: #FF6F5E;          /* Warm Coral */
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-    /* Legacy and utility compatibility */
+    --bg-canvas: #F5F4EF;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #E8E5DC;
+    --bg-mat: #E6E2D6;
+    --border-subtle: #D4D0C5;
+    --border-strong: #B5B0A2;
+    --text-primary: #161B18;
+    --text-secondary: #4A5550;
+    --accent-primary: #14532D;
+    --accent-primary-hover: #166534;
+    --text-on-accent: #FFFFFF;
+    --accent-secondary: #14532D;
+    --accent-secondary-muted: rgba(20, 83, 45, 0.08);
+    --accent-secondary-border: rgba(20, 83, 45, 0.25);
+
     --bg-card: var(--bg-surface);
     --border-card: var(--border-subtle);
     --accent: var(--accent-primary);
-    --accent-muted: rgba(204, 85, 0, 0.12);
+    --accent-muted: rgba(20, 83, 45, 0.08);
     --accent-border: var(--border-strong);
     color-scheme: light;
   }
 
+  /* Dark Mode (Warm Obsidian & Botanical Sage) */
+  [data-mode="dark"],
+  html.dark {
+    --bg-canvas: #111412;
+    --bg-surface: #181D1A;
+    --bg-elevated: #202723;
+    --bg-mat: #1E2521;
+    --border-subtle: #2B342F;
+    --border-strong: #3C4942;
+    --text-primary: #ECEFED;
+    --text-secondary: #A3B1AA;
+    --accent-primary: #52B788;
+    --accent-primary-hover: #6EE7B7;
+    --text-on-accent: #0A140F;
+    --accent-secondary: #52B788;
+    --accent-secondary-muted: rgba(82, 183, 136, 0.12);
+    --accent-secondary-border: rgba(82, 183, 136, 0.30);
+
+    --bg-card: var(--bg-surface);
+    --border-card: var(--border-subtle);
+    --accent: var(--accent-primary);
+    --accent-muted: rgba(82, 183, 136, 0.12);
+    --accent-border: var(--border-strong);
+    color-scheme: dark;
+  }
+
   html, body {
     scroll-behavior: smooth;
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    line-height: 1.68;
   }
 
   /* Bricolage Grotesque display headings */
   h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
-    font-family: 'Bricolage Grotesque', sans-serif;
+    font-family: var(--font-display);
     letter-spacing: -0.02em;
-    line-height: 1.25;
+    line-height: 1.2;
   }
 
   code, kbd, samp, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Editorial Glass Card */
-.glass-card {
-  background-color: var(--bg-surface) !important;
-  border: 1px solid var(--border-subtle) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  transition: all 0.25s ease;
-}
-
-[data-mode="light"] .glass-card,
-html.light .glass-card {
-  box-shadow: 0 8px 30px -4px rgba(24, 24, 27, 0.06), 0 2px 8px -2px rgba(24, 24, 27, 0.04);
-}
-
-[data-mode="dark"] .glass-card,
-html.dark .glass-card {
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
-}
-
-.glass-card:hover {
-  border-color: var(--border-strong) !important;
-}
-
-/* Dynamic theme helper classes */
 .theme-bg-canvas {
   background-color: var(--bg-canvas) !important;
 }
@@ -124,14 +111,6 @@ html.dark .glass-card {
   border-color: var(--accent-primary) !important;
 }
 
-.theme-accent-secondary {
-  color: var(--accent-secondary) !important;
-}
-
-.theme-accent-secondary-border {
-  border-color: var(--accent-secondary) !important;
-}
-
 .theme-accent-hover:hover {
   border-color: var(--accent-primary) !important;
   color: var(--accent-primary) !important;
@@ -140,7 +119,7 @@ html.dark .glass-card {
 @keyframes portfolioFloatIn {
   0% {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   100% {
     opacity: 1;
@@ -149,5 +128,5 @@ html.dark .glass-card {
 }
 
 .animate-portfolio-in {
-  animation: portfolioFloatIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: portfolioFloatIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

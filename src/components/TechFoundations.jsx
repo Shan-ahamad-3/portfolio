@@ -1,112 +1,83 @@
-import { FiCode, FiDatabase, FiLayout, FiCpu } from 'react-icons/fi';
+import { motion } from 'framer-motion';
 import Section from './ui/Section';
-import Card from './ui/Card';
 
-const foundations = [
+const stackRows = [
   {
-    num: "01",
     category: "Core Languages",
-    icon: FiCode,
-    description: "Python programming, object-oriented design, and automation scripts.",
-    skills: [
-      "Python 3.x",
-      "Object-Oriented Programming (OOP)",
-      "Data Structures & Algorithms",
-      "Scripting & Automation"
-    ]
+    core: ["Python 3.x", "Core Java", "JavaScript"],
+    supporting: ["Object-Oriented Programming", "Data Structures & Algorithms", "Automation Scripting"]
   },
   {
-    num: "02",
     category: "Data Science & Analytics",
-    icon: FiDatabase,
-    description: "Data cleaning, exploratory analysis, and relational SQL queries.",
-    skills: [
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "SQL (PostgreSQL / Relational)",
-      "EDA & IQR Scrubbing",
-      "Data Validation"
-    ]
+    core: ["Pandas", "NumPy", "SQL"],
+    supporting: ["Matplotlib", "Exploratory Data Analysis", "IQR Outlier Scrubbing", "Data Validation"]
   },
   {
-    num: "03",
     category: "Web Fundamentals",
-    icon: FiLayout,
-    description: "Semantic HTML, utility CSS styling, and responsive React interfaces.",
-    skills: [
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "JavaScript (ES6+)",
-      "React.js",
-      "Responsive Layouts"
-    ]
+    core: ["HTML5", "CSS3", "React.js"],
+    supporting: ["Tailwind CSS", "Responsive Layouts", "RESTful API Integration"]
   },
   {
-    num: "04",
-    category: "Developer Tools & Infrastructure",
-    icon: FiCpu,
-    description: "Version control, command-line workflows, and frontend build tooling.",
-    skills: [
-      "Git & GitHub",
-      "VS Code",
-      "Linux CLI",
-      "Vite",
-      "RESTful API Integration"
-    ]
+    category: "Developer Tools",
+    core: ["Git & GitHub", "VS Code", "Linux CLI"],
+    supporting: ["Vite", "Windows System Diagnostics"]
   }
 ];
+
+const listVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.05
+    }
+  }
+};
+
+const rowVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
+  }
+};
 
 export default function TechFoundations() {
   return (
     <Section 
-      id="skills" 
-      title="Technical Foundations" 
-      index="03"
+      id="stack" 
+      title="Technical Stack"
+      contextLabel="Core Competencies"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {foundations.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Card 
-              key={item.category} 
-              className="p-6 sm:p-7 space-y-5 rounded-2xl flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono tracking-widest text-[var(--accent-primary)] font-bold">
-                      {item.num} //
-                    </span>
-                    <h3 className="font-heading text-lg font-bold text-[var(--text-primary)] tracking-tight">
-                      {item.category}
-                    </h3>
-                  </div>
-                  <div className="w-8 h-8 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-primary)]">
-                    <Icon className="w-4 h-4 shrink-0" />
-                  </div>
-                </div>
+      {/* 2x2 Structured Editorial Grid with crisp top hairlines */}
+      <motion.div
+        variants={listVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8"
+      >
+        {stackRows.map((item) => (
+          <motion.div
+            key={item.category}
+            variants={rowVariants}
+            className="border-t border-[var(--border-subtle)] pt-5 space-y-2.5"
+          >
+            <h3 className="font-display text-lg sm:text-[19px] font-semibold leading-snug text-[var(--text-primary)]">
+              {item.category}
+            </h3>
 
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2 w-full pt-2">
-                {item.skills.map((skill, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] text-xs font-medium tracking-wide transition-all duration-200 cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </Card>
-          );
-        })}
-      </div>
+            <div className="space-y-1">
+              <p className="font-sans text-[15px] sm:text-[15.5px] font-medium text-[var(--text-primary)] leading-[1.68]">
+                {item.core.join(' · ')}
+              </p>
+              <p className="font-sans text-[15px] sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.68]">
+                {item.supporting.join(' · ')}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
     </Section>
   );
 }

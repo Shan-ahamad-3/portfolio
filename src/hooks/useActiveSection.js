@@ -2,31 +2,50 @@ import { useState, useEffect } from 'react';
 
 /**
  * Tracks the current active section for sticky navbar highlighting.
+ * Strips any stale URL hash on initial load at the top of the page,
+ * returns '' while in the Hero, and highlights sections accurately on scroll.
  */
-export function useActiveSection(sectionIds, offset = 120) {
-  const [activeSection, setActiveSection] = useState(sectionIds[0] || '');
+export function useActiveSection(sectionIds, offset = 140) {
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash && window.scrollY < 40) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
     let ticking = false;
 
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const scrollPosition = window.scrollY + offset;
+          if (window.scrollY < 100) {
+            setActiveSection('');
+            ticking = false;
+            return;
+          }
 
+          const isAtBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+          if (isAtBottom && sectionIds.length > 0) {
+            setActiveSection(sectionIds[sectionIds.length - 1]);
+            ticking = false;
+            return;
+          }
+
+          let current = '';
           for (let i = sectionIds.length - 1; i >= 0; i--) {
             const sectionId = sectionIds[i];
             const element = document.getElementById(sectionId);
             if (element) {
-              const top = element.offsetTop;
-              if (scrollPosition >= top) {
-                setActiveSection(sectionId);
-                ticking = false;
-                return;
+              const rect = element.getBoundingClientRect();
+              if (rect.top <= offset && rect.bottom > 80) {
+                current = sectionId;
+                break;
               }
             }
           }
-          setActiveSection(sectionIds[0] || '');
+
+          setActiveSection(current);
           ticking = false;
         });
         ticking = true;
@@ -41,4 +60,3 @@ export function useActiveSection(sectionIds, offset = 120) {
 
   return activeSection;
 }
-
